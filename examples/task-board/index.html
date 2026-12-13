@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>SIC Escrow · Task board on Base</title>
+  <link rel="stylesheet" href="./board.css">
+  <script type="module" src="./board.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <strong><span id="mark" aria-hidden="true"></span>SIC Escrow</strong>
+      <div class="network">Base mainnet</div>
+    </div>
+  </header>
+  <main>
+    <div class="row intro">
+      <h1>Task board</h1>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
+    <div class="meta">
+      <span id="version">Contract</span>
+      <a id="contract"></a>
+    </div>
+    <section class="row controls" aria-label="Board controls">
+      <label>Status <select id="status"><option value="">All statuses</option></select></label>
+      <span id="count"></span>
+      <details id="settings">
+        <summary>RPC settings</summary>
+        <form>
+          <label for="rpc">Public HTTPS endpoint</label>
+          <input type="url" id="rpc" required spellcheck="false" autocomplete="off">
+          <button>Apply</button>
+        </form>
+      </details>
+    </section>
+    <p id="message" role="status">Reading the latest Base block…</p>
+    <noscript>Enable JavaScript to read the contract.</noscript>
+    <div id="tasks"></div>
+    <div class="row footer">
+      <span id="source"></span>
+      <button hidden id="older" type="button">Load older tasks</button>
+    </div>
+  </main>
+  <template id="task">
+    <article>
+      <div class="overview">
+        <h2></h2>
+        <div><span class="state"></span></div>
+        <div><small>Posted · USDC</small><b class="posted"></b></div>
+        <div><small>In escrow · USDC</small><b class="locked"></b></div>
+        <div class="deadline"><small>Deadline · UTC</small><time></time> <span></span></div>
+        <a class="explorer" target="_blank" rel="noopener">BaseScan ↗</a>
+      </div>
+      <details>
+        <summary></summary>
+        <dl>
+          <dt>Poster</dt><dd class="poster"></dd>
+          <dt>Worker</dt><dd class="worker"></dd>
+          <dt>Spec hash</dt><dd class="spec"></dd>
+        </dl>
+      </details>
+    </article>
+  </template>
+</body>
+</html>

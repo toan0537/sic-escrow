@@ -1,0 +1,124 @@
+/* SPDX-License-Identifier: MIT */
+* { box-sizing: border-box }
+body {
+  color: #132337;
+  background: #f3f6fa;
+  margin: 0;
+  font: 15px/1.5 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main, header .row { max-width: 1120px; margin: auto; padding: 0 28px }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 14px }
+header { background: #112439; color: white }
+header .row { height: 68px }
+strong { display: flex; align-items: center; gap: 12px; font-size: 18px }
+#mark {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(155deg, #74e7bf 44%, transparent 45% 55%, #74e7bf 56%);
+}
+.network { color: #c9daef; font-size: 14px }
+.network::before { content: '●'; color: #6fabff; margin-right: .65em }
+.intro { margin: 38px 0 4px }
+h1 { margin: 0; font-size: 34px; letter-spacing: -.04em; line-height: 1.24 }
+button, input, select {
+  padding: 9px 15px;
+  font: inherit;
+  font-size: 14px;
+  color: inherit;
+  border-radius: 7px;
+  border: 1px solid #bbc9d8;
+  background: white;
+}
+button, select, summary { cursor: pointer }
+button { font-weight: 600 }
+button:hover, select:hover { border-color: #1563c6 }
+button:disabled { opacity: .55; cursor: progress }
+:focus-visible { outline: 3px solid #518bec; outline-offset: 3px }
+#refresh, form button { background: #1852c2; color: #fff; border-color: transparent }
+#refresh:hover, form button:hover { background: #113e99 }
+a, summary { color: #134fae; text-decoration: none }
+a:hover, summary:hover { text-decoration: underline }
+.meta, .footer, #count, #message { color: #506277; font-size: 14px }
+.meta { display: flex; gap: 4px 14px; align-items: baseline; flex-wrap: wrap }
+.meta a, dd, article summary { font: 13px/1.55 "IBM Plex Mono", Consolas, monospace; overflow-wrap: anywhere }
+.controls {
+  margin: 27px 0 18px;
+  padding-top: 22px;
+  border-top: 1px solid #d4dfec;
+  flex-wrap: wrap;
+}
+select { margin-left: 5px }
+#settings { position: relative; margin-left: auto }
+form {
+  position: absolute;
+  right: 0;
+  margin-top: 12px;
+  padding: 18px;
+  width: min(390px, 90vw);
+  background: white;
+  border: 1px solid #d2deec;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px #12294725;
+}
+input { width: 100%; margin: 8px 0 12px }
+#message:empty { display: none }
+#message.error { color: #962b22 }
+article {
+  background: white;
+  margin-bottom: 12px;
+  border: 1px solid #d1dce9;
+  border-radius: 10px;
+  padding: 16px 22px 12px;
+}
+.overview {
+  display: grid;
+  grid-template-columns: .5fr 1fr 1.25fr 1.25fr 1.65fr auto;
+  align-items: center;
+  gap: 14px;
+}
+h2 { font-size: 20px; margin: 0 }
+small { display: block; color: #506277; font-size: 13px }
+b { font-size: 18px; overflow-wrap: anywhere }
+.deadline span { display: block; color: #52647a; font-size: 13px }
+.state {
+  display: inline-block;
+  background: #ecf2f9;
+  color: #334f72;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 650;
+}
+[data-state=Open] { box-shadow: inset 5px 0 #08845a; border-color: #8ccdb3 }
+[data-state=Open] .state { color: #006644; background: #dafaed }
+[data-state=Disputed] .state { color: #90382b; background: #ffefe9 }
+article details { margin-top: 12px; border-top: 1px solid #e8eef5; padding-top: 10px }
+article summary { color: #465f7b }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; margin-bottom: 4px }
+dt { color: #536477; font-size: 14px }
+dd { margin: 0 }
+.footer { margin: 20px 0 40px; flex-wrap: wrap }
+@media (max-width: 870px) {
+  .overview { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .explorer { grid-area: 1 / 3; text-align: right }
+  .state { justify-self: center }
+}
+@media (max-width: 620px) {
+  main, header .row { padding: 0 16px }
+  .intro { margin-top: 24px }
+  h1 { font-size: 28px }
+  .controls { margin-top: 20px; gap: 10px }
+  #count { order: 3; width: 100% }
+  .overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 8px }
+  .overview > :nth-child(2) { justify-self: end }
+  .deadline { grid-column: 1 / -1 }
+  .deadline span { display: inline; margin-left: 5px }
+  .explorer { grid-area: auto; text-align: left; grid-column: 1 / -1 }
+  article { padding: 14px }
+  .meta a, dd, article summary { font-size: 12px }
+  dl { grid-template-columns: minmax(0, 1fr); gap: 4px }
+  dd { margin-bottom: 6px }
+}
